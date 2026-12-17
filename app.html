@@ -19,7 +19,7 @@ const CONFIG={
   DOMINIO:"colegiowestminster.com.ar",
   VALIDEZ_SEGUNDOS:300,
   // Link CSV publicado de la pestaña COMERCIOS (Archivo > Compartir > Publicar en la web > COMERCIOS > CSV). Vacío = usa la lista incluida.
-  COMERCIOS_CSV:"",
+  COMERCIOS_CSV:"https://docs.google.com/spreadsheets/d/e/2PACX-1vSWH57ZCF1o3kk63HDFVePm06T2mjaftoZN3LTDb75hZ4QTDlFGPn2kBH5TgAjYcO-uC3NmzJmhJQRs/pub?gid=676831075&single=true&output=csv",
   // ID del Google Calendar del colegio (Configuración del calendario > Integrar calendario > ID). Vacío = no se muestra.
   CALENDARIO_ID:"",
   // Link por el que entran a Acadeu. Vacío = abre la app de Acadeu en la tienda.
@@ -399,8 +399,9 @@ function csv(t){const R=[];let r=[],f='',q=0;for(let i=0;i<t.length;i++){const c
   const h=R.shift().map(x=>norm(x.trim()));return R.map(a=>Object.fromEntries(h.map((k,i)=>[k,(a[i]||'').trim()])))}
 const rub=v=>{const n=norm(v);return Object.keys(CATS).find(k=>k===n||norm(CATS[k].n).startsWith(n.split(/[ ,]/)[0]))||'compras'};
 function apply(list){if(!list?.length)return;B=list;home();fillCom();if(location.hash==='#comercios')draw()}
-function fromRows(rows){return rows.filter(r=>r.nombre&&!/^no$/i.test(r.activo||'si')).map(r=>({n:r.nombre,c:rub(r.rubro||''),a:r.direccion||'',p:r.descuento||'',b:r.beneficio||'',pay:r.pago||'Consultar',who:r.para_quien||'',end:/^\d{4}-\d{2}-\d{2}$/.test(r.vence||'')?r.vence:'',ig:r.instagram||''})).filter(x=>!x.end||days(x.end)>=0)}
-if(CFG.COMERCIOS_CSV){apply(store.get('fw-com',null));
+const fecha=v=>{let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''};
+function fromRows(rows){return rows.filter(r=>r.nombre&&!/^no$/i.test(r.activo||'si')).map(r=>({n:r.nombre,c:rub(r.rubro||''),a:r.direccion||'',p:r.descuento||'',b:r.beneficio||'',pay:r.pago||'Consultar',who:r.para_quien||'',end:fecha(r.vence||''),ig:r.instagram||''})).filter(x=>!x.end||days(x.end)>=0)}
+if(CFG.COMERCIOS_CSV&&self.fetch){apply(store.get('fw-com',null));
   fetch(CFG.COMERCIOS_CSV).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const l=fromRows(csv(t));if(l.length){store.set('fw-com',l);apply(l)}}).catch(()=>{})}}
 
 // Videos, calendario y Acadeu (según CONFIG)
