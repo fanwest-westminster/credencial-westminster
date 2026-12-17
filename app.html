@@ -18,6 +18,14 @@ const CONFIG={
   GOOGLE_CLIENT_ID:"629772751527-t5ot7gc4sc2jd6at4n8amb733ovns0sd.apps.googleusercontent.com",
   DOMINIO:"colegiowestminster.com.ar",
   VALIDEZ_SEGUNDOS:300,
+  // Link CSV publicado de la pestaña COMERCIOS (Archivo > Compartir > Publicar en la web > COMERCIOS > CSV). Vacío = usa la lista incluida.
+  COMERCIOS_CSV:"",
+  // ID del Google Calendar del colegio (Configuración del calendario > Integrar calendario > ID). Vacío = no se muestra.
+  CALENDARIO_ID:"",
+  // Link por el que entran a Acadeu. Vacío = abre la app de Acadeu en la tienda.
+  ACADEU_URL:"https://plataforma.acadeu.com/i",
+  // Canal de YouTube del colegio (para "Últimos videos")
+  YOUTUBE_CANAL:"UC2fS3eaPQXPBarpbD55M_AQ",
   REGISTRO_URL:"https://script.google.com/macros/s/AKfycby4z54D9ViKAdepfP-gvAKNXEw1u6ek4lDB7g3RcrH-5rWUhyNWXjGFxkD976YsxJ33Mw/exec"
 };
 </script>
@@ -81,6 +89,8 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="sec"><div class="stats" id="stats"></div></div>
   <div class="alert" id="vence"></div>
   <div class="sec"><h2>Buscá por rubro</h2><div class="cats" id="cats"></div></div>
+  <div class="sec" id="vidSec"><h2>Últimos videos del colegio</h2><div class="vid"><iframe id="vid" title="Videos del Colegio Westminster" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>
+  <style>.vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
 </section>
 
 <!-- COMERCIOS -->
@@ -197,6 +207,45 @@ button,input,select,textarea{font:inherit;color:inherit}
   <p class="note">Contacto: comunicacion@colegiowestminster.com.ar</p>
 </section>
 
+<!-- COLEGIO -->
+<style>
+.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 18px}
+.hub a{display:flex;flex-direction:column;gap:8px;padding:16px 14px;min-height:96px;border-radius:18px;text-decoration:none;color:#fff;font-weight:900;font-size:16px;line-height:1.15}
+.hub a small{font-weight:400;font-size:13px;opacity:.9}
+.hub svg{width:28px;height:28px}
+.yt{background:#d4213b}.ig{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)}.fb{background:#1b65d8}.web{background:var(--pur)}
+.rows{padding:0 18px;display:grid;gap:8px}
+.rows a{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;text-decoration:none;color:var(--ink)}
+.rows a span{font-size:13px;color:var(--mute)}
+.rows a b{font-weight:700}
+.rows a::after{content:"›";font-size:24px;color:var(--pink);flex:none}
+</style>
+<section class="view" id="v-colegio">
+  <div class="band"><h1>Colegio Westminster</h1><p>Todo el colegio en un solo lugar: redes, sitio, sedes y teléfonos.</p></div>
+  <div class="sec"><h2>Comunicación oficial</h2></div>
+  <div class="rows"><a id="acadeu" href="https://plataforma.acadeu.com/i" target="_blank" rel="noopener" style="background:var(--pur);color:#fff;border:0"><div><b>Abrir Acadeu</b><br><span style="color:#fff;opacity:.85">Comunicados, notas, asistencias y boletines. Elegí "Colegio Westminster" e ingresá con tu usuario.</span></div></a><a id="acadeuApp" href="https://play.google.com/store/search?q=acadeu&c=apps" target="_blank" rel="noopener"><div><b>Descargar la app de Acadeu</b><br><span>Para tenerla en el celular</span></div></a></div>
+  <div id="calSec" hidden><div class="sec"><h2>Calendario escolar</h2></div><div style="padding:0 18px"><iframe id="cal" title="Calendario escolar" loading="lazy" style="width:100%;height:420px;border:0;border-radius:16px;background:#fff"></iframe></div></div>
+  <div class="sec"><h2>Seguinos</h2></div>
+  <div class="hub">
+    <a class="yt" href="https://www.youtube.com/channel/UC2fS3eaPQXPBarpbD55M_AQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>YouTube<small>Videos y actos</small></a>
+    <a class="ig" href="https://www.instagram.com/colegiowestminsterbanfield/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram<small>@colegiowestminsterbanfield</small></a>
+    <a class="fb" href="https://www.facebook.com/ColegioWestminsterBanfield/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg>Facebook<small>Novedades</small></a>
+    <a class="web" href="https://www.colegiowestminster.com.ar/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Sitio web<small>colegiowestminster.com.ar</small></a>
+  </div>
+  <div class="sec"><h2>En el sitio</h2></div>
+  <div class="rows" id="secs"></div>
+  <div class="sec"><h2>Sedes</h2></div>
+  <div class="rows" id="sedes"></div>
+  <div class="sec"><h2>Teléfonos</h2></div>
+  <div class="rows" id="tels"></div>
+  <div class="sec"><h2>FanWest</h2></div>
+  <div class="rows">
+    <a href="#sumate"><div><b>Sumá tu comercio</b><br><span>Para comercios que quieran ofrecer beneficios</span></div></a>
+    <a href="https://sites.google.com/colegiowestminster.com.ar/fan-west/nuestros-comercios" target="_blank" rel="noopener"><div><b>Sitio de FanWest</b><br><span>La página original del programa</span></div></a>
+  </div>
+  <div class="sec"></div>
+</section>
+
 <!-- TABS -->
 <style>
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:9}
@@ -208,7 +257,7 @@ nav a.on{color:var(--pink)}
   <a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Inicio</a>
   <a href="#comercios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16l-1-5H5zM5 9v11h14V9M9 20v-6h6v6"/></svg>Comercios</a>
   <a href="#credencial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c1-2 5-2 6 0M14 10h4M14 14h3"/></svg>Credencial</a>
-  <a href="#sumate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Sumá tu comercio</a>
+  <a href="#colegio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10 12 4l9 6M5 10v10h14V10M10 20v-5h4v5"/></svg>Colegio</a>
 </nav>
 </div>
 
@@ -226,7 +275,7 @@ const CATS={
  eventos:{n:'Eventos y servicios',i:'<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v5M16 3v5"/>'}
 };
 // Datos tomados de la página "Nuestros comercios" del sitio de FanWest
-const B=[
+let B=[
  {n:"McDonald's Banfield",c:'gastro',a:'Av. Hipólito Yrigoyen 7545, Banfield',p:'20%',b:'20% de descuento. Promos extra en la app con Mercado Pago o tarjeta.',pay:'Todos los medios'},
  {n:'Nuevo Modelo',c:'gastro',a:'Maipú 155 y 385, Banfield · Juan Piñeiro 87, Lanús',p:'10%',b:'10% lunes a viernes en panadería y confitería. 15% los sábados en cafetería.',pay:'Solo efectivo'},
  {n:'Cook Market',c:'gastro',a:'Laprida 856, Lomas de Zamora',p:'20%',b:'10% en compras desde $20.000. 20% de lunes a viernes con Cuenta DNI. Regalos con picadas y pedidos grandes de cumpleaños.',pay:'Efectivo, transferencia o Cuenta DNI'},
@@ -264,11 +313,13 @@ const today=new Date();today.setHours(0,0,0,0);
 const days=d=>{const [y,m,dd]=d.split('-').map(Number);return Math.round((new Date(y,m-1,dd)-today)/864e5)};
 
 // Inicio
-const zonas=new Set(B.flatMap(x=>(x.a.match(/Banfield|Lomas|Lanús|Temperley/g)||[])));
-$('stats').innerHTML=[[B.length,'comercios'],[Object.keys(CATS).length,'rubros'],['20%','descuento máximo']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+function home(){
+$('stats').innerHTML=[[B.length,'comercios'],[Object.keys(CATS).length,'rubros'],[Math.max(0,...B.map(x=>parseInt(x.p)||0))+'%','descuento máximo']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
 const soon=B.filter(x=>x.end&&days(x.end)>=0&&days(x.end)<=30);
 $('vence').innerHTML=soon.length?soon.map(x=>`<b>${esc(x.n)}</b>: la promo vence ${days(x.end)===0?'hoy':'en '+days(x.end)+' días'} (${x.end.split('-').reverse().join('/')}).`).join('<br>'):'Todos los beneficios están vigentes.';
 $('cats').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="cat" data-c="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${v.i}</svg><div><b>${v.n}</b><span>${B.filter(x=>x.c===k).length} comercios</span></div></button>`).join('');
+}
+home();
 $('cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;store.set('fw-cat',cat);location.hash='comercios';draw()};
 
 // Comercios
@@ -289,7 +340,7 @@ function draw(){
     <div class="meta">${CATS[x.c].n}${x.a?' · '+esc(x.a):''}</div>
     <p class="ben">${esc(x.b)}</p>
     <div class="tags"><span class="tag">${esc(x.pay)}</span>${x.who?`<span class="tag who">${esc(x.who)}</span>`:''}${d!==null&&d>=0?`<span class="tag end">Vence ${x.end.split('-').reverse().join('/')}</span>`:''}</div>
-    <div class="links"><button class="use" data-n="${esc(x.n)}">Usar beneficio</button>${x.n.startsWith('McDonald')?'<a href="https://fanwest-westminster.github.io/credencial-westminster/beneficios.html#McDonalds-Banfield" target="_blank" rel="noopener">Ver cupones</a>':''}${x.a&&!/locales/.test(x.a)?`<a href="https://www.google.com/maps/search/${encodeURIComponent(x.n+' '+x.a.split('·')[0])}" target="_blank" rel="noopener">Cómo llegar</a>`:''}<a href="https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(x.n)}" target="_blank" rel="noopener">Instagram</a></div></div></article>`}).join(''):`<p class="empty">${cat==='favs'?'Todavía no marcaste favoritos. Tocá la estrella de un comercio.':'No hay comercios con esa búsqueda.'}</p>`;
+    <div class="links"><button class="use" data-n="${esc(x.n)}">Usar beneficio</button>${x.n.startsWith('McDonald')?'<a href="https://fanwest-westminster.github.io/credencial-westminster/beneficios.html#McDonalds-Banfield" target="_blank" rel="noopener">Ver cupones</a>':''}${x.a&&!/locales/.test(x.a)?`<a href="https://www.google.com/maps/search/${encodeURIComponent(x.n+' '+x.a.split('·')[0])}" target="_blank" rel="noopener">Cómo llegar</a>`:''}<a href="${x.ig?'https://www.instagram.com/'+encodeURIComponent(x.ig.replace(/^@/,''))+'/':'https://www.instagram.com/explore/search/keyword/?q='+encodeURIComponent(x.n)}" target="_blank" rel="noopener">Instagram</a></div></div></article>`}).join(''):`<p class="empty">${cat==='favs'?'Todavía no marcaste favoritos. Tocá la estrella de un comercio.':'No hay comercios con esa búsqueda.'}</p>`;
 }
 $('q').oninput=draw;
 $('list').onclick=e=>{const b=e.target.closest('.fav');if(!b)return;const n=b.dataset.n;favs.has(n)?favs.delete(n):favs.add(n);store.set('fw-favs',[...favs]);draw()};
@@ -297,7 +348,8 @@ $('list').onclick=e=>{const b=e.target.closest('.fav');if(!b)return;const n=b.da
 // Credencial: Google Sign-In real, solo cuentas del dominio, válida 5 minutos
 const DOM=CONFIG.DOMINIO,VALIDEZ=CONFIG.VALIDEZ_SEGUNDOS;
 let until=0;
-$('selCom').innerHTML=B.map(x=>`<option>${esc(x.n)}</option>`).join('');
+function fillCom(){$('selCom').innerHTML=B.map(x=>`<option>${esc(x.n)}</option>`).join('')}
+fillCom();
 function step(s){$('st-login').hidden=s!=='login';$('st-cred').hidden=s!=='cred'}
 function jwt(t){const b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(atob(b).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')))}
 function onGoogle(r){
@@ -339,11 +391,34 @@ $('fSum').onsubmit=e=>{e.preventDefault();
   $('ok').scrollIntoView({behavior:'smooth'})};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('okTxt').textContent);$('copy').textContent='¡Copiado!'}catch(e){$('copy').textContent='Seleccioná y copiá el texto'}};
 
+
+
+// Comercios desde la planilla de Google (pestaña COMERCIOS publicada como CSV). Si no hay planilla o no hay señal, usa la última copia o la lista de arriba.
+{const CFG=typeof CONFIG!=='undefined'?CONFIG:{};
+function csv(t){const R=[];let r=[],f='',q=0;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=0}else f+=c}else if(c=='"')q=1;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.length>1||r[0]!=='')R.push(r);r=[]}else f+=c}if(f!==''||r.length){r.push(f);R.push(r)}
+  const h=R.shift().map(x=>norm(x.trim()));return R.map(a=>Object.fromEntries(h.map((k,i)=>[k,(a[i]||'').trim()])))}
+const rub=v=>{const n=norm(v);return Object.keys(CATS).find(k=>k===n||norm(CATS[k].n).startsWith(n.split(/[ ,]/)[0]))||'compras'};
+function apply(list){if(!list?.length)return;B=list;home();fillCom();if(location.hash==='#comercios')draw()}
+function fromRows(rows){return rows.filter(r=>r.nombre&&!/^no$/i.test(r.activo||'si')).map(r=>({n:r.nombre,c:rub(r.rubro||''),a:r.direccion||'',p:r.descuento||'',b:r.beneficio||'',pay:r.pago||'Consultar',who:r.para_quien||'',end:/^\d{4}-\d{2}-\d{2}$/.test(r.vence||'')?r.vence:'',ig:r.instagram||''})).filter(x=>!x.end||days(x.end)>=0)}
+if(CFG.COMERCIOS_CSV){apply(store.get('fw-com',null));
+  fetch(CFG.COMERCIOS_CSV).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const l=fromRows(csv(t));if(l.length){store.set('fw-com',l);apply(l)}}).catch(()=>{})}}
+
+// Videos, calendario y Acadeu (según CONFIG)
+{if(CONFIG.YOUTUBE_CANAL)$('vid').src='https://www.youtube.com/embed/videoseries?list=UU'+CONFIG.YOUTUBE_CANAL.slice(2);else $('vidSec').hidden=true;
+if(CONFIG.CALENDARIO_ID){$('calSec').hidden=false;$('cal').src='https://calendar.google.com/calendar/embed?mode=AGENDA&ctz=America%2FArgentina%2FBuenos_Aires&showTitle=0&showPrint=0&showTabs=0&src='+encodeURIComponent(CONFIG.CALENDARIO_ID)}}
+// Colegio
+{if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document||/iPhone|iPad|iPod/.test(navigator.userAgent))$('acadeuApp').href='https://apps.apple.com/app/id1226968000';
+const W='https://www.colegiowestminster.com.ar';
+const row=(h,t,s,ext=1)=>`<a href="${h}"${ext?' target="_blank" rel="noopener"':''}><div><b>${t}</b><br><span>${s}</span></div></a>`;
+$('secs').innerHTML=[['/inscripcion/','Inscripción','Vacantes y admisión'],['/comunidad-westminster/','Comunidad West','Para familias'],['/campo-de-deportes/','Deportes','Campo de deportes'],['/tecnologia-y-robotica/','Tecnología y robótica','Propuesta tecnológica'],['/colonia-de-vacaciones/','Colonia de verano','Colonia de vacaciones'],['/institucional/','Institucional','Quiénes somos']].map(([p,t,s])=>row(W+p,t,s)).join('');
+$('sedes').innerHTML=[['Primaria','Peña 141'],['Secundario','Peña 140'],['Inicial','Medrano 135'],['Maternal','Alsina 1026'],['Polideportivo','Peña 147']].map(([t,a])=>row('https://www.google.com/maps/search/'+encodeURIComponent(a+', Banfield, Buenos Aires'),t,a+', Banfield · Cómo llegar')).join('');
+if(CONFIG.ACADEU_URL)$('acadeu').href=CONFIG.ACADEU_URL;
+$('tels').innerHTML=['4242-6581','4288-0408','4242-9889','6063-7599'].map(n=>row('tel:+5411'+n.replace('-',''),'(011) '+n,'Tocá para llamar',0)).join('');}
 // Navegación
-const V=['inicio','comercios','credencial','sumate'];
+const V=['inicio','comercios','credencial','colegio','sumate'];
 function route(){const h=location.hash.slice(1);const v=V.includes(h)?h:'inicio';
   for(const x of V)$('v-'+x).classList.toggle('on',x===v);
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(v==='sumate'?'colegio':v)));
   if(v==='comercios')draw();scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 }
