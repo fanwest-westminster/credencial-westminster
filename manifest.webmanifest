@@ -3,7 +3,7 @@
   "short_name": "FanWest",
   "description": "Beneficios y credencial de la comunidad del Colegio Westminster.",
   "lang": "es-AR",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

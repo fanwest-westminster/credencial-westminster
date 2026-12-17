@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FanWest</title>
+<meta name="theme-color" content="#7b2d8e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FanWest">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+// ====== CONFIGURACIÓN ======
+const CONFIG={
+  GOOGLE_CLIENT_ID:"629772751527-t5ot7gc4sc2jd6at4n8amb733ovns0sd.apps.googleusercontent.com",
+  DOMINIO:"colegiowestminster.com.ar",
+  VALIDEZ_SEGUNDOS:300,
+  REGISTRO_URL:"https://script.google.com/macros/s/AKfycby4z54D9ViKAdepfP-gvAKNXEw1u6ek4lDB7g3RcrH-5rWUhyNWXjGFxkD976YsxJ33Mw/exec"
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf2f8,#1d0b24);--card:light-dark(#fff,#2b1435);--ink:light-dark(#2a1033,#f8e9f3);--mute:light-dark(#6e5577,#c6a9cf);--pur:#7b2d8e;--pink:#e0337a;--org:#e8875a;--line:light-dark(#f0d9e8,#40214c);--chip:light-dark(#f6e4f0,#3a1c45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:light-dark(#efe3ec,#120616);color:var(--ink);font:16px/1.5 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Exo 2",Lato,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:84px;box-shadow:0 0 40px #0002}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.top{background:var(--pur);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.top img{width:40px;height:40px;border-radius:50%;background:#fdf2f8;object-fit:cover;object-position:50% 20%}
+.top b{font-family:"Exo 2";font-size:20px;letter-spacing:.5px}
+.top small{display:block;font-size:13px;opacity:.85;margin-top:-2px}
+.sample{font-size:13px;color:var(--mute);padding:6px 18px 0}
+</style>
+<header class="top"><img id="lg1" alt="Logo FanWest"><div><b>FANWEST</b><small>Somos FAN de ayudarnos</small></div></header>
+
+<!-- INICIO -->
+<style>
+.hero{background:#fdf2f8;text-align:center;padding:18px 18px 0}
+.hero img{width:min(78%,300px);display:block;margin:0 auto}
+.band{background:var(--pur);color:#fff;padding:20px 18px 24px}
+.band h1{font-size:34px}
+.band p{margin:8px 0 16px;opacity:.92}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 16px;min-height:48px;font-weight:900;cursor:pointer;background:var(--pink);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.alt{background:#fff;color:var(--pur)}
+.sec{padding:22px 18px 6px}
+.sec h2{font-size:22px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border-radius:16px;padding:12px;border:1px solid var(--line)}
+.stat b{font-family:"Exo 2";font-size:30px;color:var(--pink);display:block;line-height:1}
+.stat span{font-size:13px;color:var(--mute)}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cat{border:0;border-radius:16px;padding:14px;min-height:72px;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.cat svg{flex:none;width:34px;height:34px;padding:7px;border-radius:10px;background:var(--chip);color:var(--pur)}
+:root[data-theme=dark] .cat svg{color:#e7a6d8}
+.cat b{display:block;font-size:15px;line-height:1.15}.cat span{font-size:13px;color:var(--mute)}
+.alert{margin:0 18px;background:var(--card);border-left:5px solid var(--org);border-radius:12px;padding:12px 14px;font-size:15px}
+</style>
+<section class="view" id="v-inicio">
+  <div class="hero"><img id="lg2" alt="FanWest, Somos FAN de ayudarnos"></div>
+  <div class="band">
+    <h1>Tu colegio, tus beneficios</h1>
+    <p>Descuentos en comercios de Banfield, Lomas y Lanús para toda la comunidad del Westminster.</p>
+    <div class="btns"><a class="btn" href="#credencial">Mostrar mi credencial</a><a class="btn alt" href="#comercios">Ver comercios</a><a class="btn alt" href="https://fanwest-westminster.github.io/credencial-westminster/beneficios.html#McDonalds-Banfield" target="_blank" rel="noopener">Cupones McDonald's</a></div>
+  </div>
+  <div class="sec"><div class="stats" id="stats"></div></div>
+  <div class="alert" id="vence"></div>
+  <div class="sec"><h2>Buscá por rubro</h2><div class="cats" id="cats"></div></div>
+</section>
+
+<!-- COMERCIOS -->
+<style>
+.bar{position:sticky;top:68px;z-index:4;background:var(--bg);padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.search{width:100%;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);min-height:48px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+.chips button{flex:none;border:0;border-radius:99px;padding:8px 14px;min-height:40px;background:var(--chip);cursor:pointer;font-weight:700;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--pink);color:#fff}
+.list{padding:12px 18px;display:grid;gap:12px}
+.biz{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:14px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.pct{width:64px;height:64px;border-radius:16px;background:var(--pur);color:#fff;display:grid;place-items:center;text-align:center;font-family:"Exo 2";font-weight:800;font-size:22px;line-height:.95}
+.pct small{display:block;font-size:11px;font-family:Lato;font-weight:700;opacity:.85}
+.pct.q{background:var(--org);font-size:15px}
+.biz h3{font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:start}
+.fav{border:0;background:none;cursor:pointer;width:44px;height:44px;margin:-10px -10px 0 0;flex:none;color:var(--mute)}
+.fav[aria-pressed=true]{color:var(--pink)}
+.meta{font-size:13px;color:var(--mute);margin:2px 0 6px}
+.ben{margin:0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--chip)}
+.tag.who{background:var(--pink);color:#fff}
+.tag.end{background:var(--org);color:#fff}
+.links{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap}
+.links a{color:var(--pink);font-weight:700;font-size:14px;min-height:32px;display:inline-flex;align-items:center}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+</style>
+<section class="view" id="v-comercios">
+  <div class="bar">
+    <input class="search" id="q" type="search" placeholder="Buscar comercio, rubro o zona" aria-label="Buscar comercios">
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por rubro"></div>
+  </div>
+  <div class="list" id="list"></div>
+</section>
+
+<!-- CREDENCIAL -->
+<style>
+.cred{margin:20px 18px;border-radius:24px;padding:20px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(120deg,#7b2d8e,#a03287,#e0337a,#7b2d8e);background-size:300% 100%;animation:sh 6s linear infinite;box-shadow:0 12px 30px #7b2d8e55}
+@keyframes sh{to{background-position:300% 0}}
+.cred .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cred img{width:58px;height:58px;border-radius:50%;background:#fdf2f8;object-fit:cover;object-position:50% 20%}
+.cred h2{font-size:28px;margin:22px 0 4px}
+.cred .role{font-weight:900;background:#fff;color:var(--pur);display:inline-block;padding:4px 12px;border-radius:99px;font-size:14px}
+.cred .clock{font-family:"Exo 2";font-size:34px;font-weight:800;margin-top:18px;font-variant-numeric:tabular-nums}
+.cred .live{font-size:13px;opacity:.9;display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:#7dff9a;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.2}}
+.form{padding:0 18px 20px;display:grid;gap:12px}
+.form label{font-weight:700;font-size:14px;display:grid;gap:4px}
+.form input,.form select,.form textarea{font-size:16px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);min-height:48px}
+.note{font-size:13px;color:var(--mute);padding:0 18px}
+</style>
+<section class="view" id="v-credencial">
+  <!-- paso 1: comercio + Google -->
+  <div id="st-login">
+    <div class="band"><h1>Credencial institucional</h1><p>Elegí el comercio e ingresá con tu cuenta del colegio (nombre.apellido@colegiowestminster.com.ar).</p></div>
+    <div class="sec"></div>
+    <form class="form" id="fPick" onsubmit="return false">
+      <label>¿En qué comercio estás?<select id="selCom"></select></label>
+      <div id="g_id_signin" style="display:flex;justify-content:center;min-height:48px"></div>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </div>
+  <!-- paso 3: credencial -->
+  <div id="st-cred" hidden>
+    <div class="cred" id="cred">
+      <div class="row"><img id="lg3" alt=""><div style="text-align:right"><b style="font-family:'Exo 2';font-size:18px">FANWEST</b><br><span style="font-size:13px">Identidad verificada</span></div></div>
+      <h2 id="cName"></h2>
+      <span class="role">Comunidad Westminster</span>
+      <div class="cmail" id="cMail"></div>
+      <dl class="kv"><dt>Comercio</dt><dd id="cCom"></dd><dt>Verificado</dt><dd id="cVer"></dd></dl>
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="live"><span class="dot"></span><span id="cLeft"></span></div>
+      <div class="prog"><i id="prog"></i></div>
+    </div>
+    <div class="exp" id="exp" hidden><b>Esta credencial expiró.</b><br>Volvé a verificar tu identidad para mostrarla.</div>
+    <div class="btns" style="padding:0 18px"><button class="btn" id="again" type="button">Verificar de nuevo</button></div>
+    <p class="note" style="margin-top:12px">Mostrala solo mientras está activa. Dura 5 minutos; la hora corre en vivo y el fondo se mueve para que no sirva una captura.</p>
+  </div>
+</section>
+<style>
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;border-radius:14px;border:2px solid var(--line);background:#fff;color:#3c4043;font-weight:700;cursor:pointer}
+.err{color:#d11a5b;font-weight:700;font-size:14px;margin:0}
+.err:empty{display:none}
+.lnk{border:0;background:none;color:var(--pink);font-weight:700;cursor:pointer;min-height:44px;text-decoration:underline}
+.cmail{font-size:13px;opacity:.9;margin-top:6px;overflow-wrap:anywhere}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:16px 0 0;font-size:15px}
+.kv dt{opacity:.8}.kv dd{margin:0;font-weight:900}
+.prog{height:6px;border-radius:9px;background:#fff4;margin-top:10px;overflow:hidden}.prog i{display:block;height:100%;background:#fff;transition:width 1s linear}
+.cred.off{animation:none;background:#6b6170;filter:grayscale(1);box-shadow:none}
+.cred.off .dot{background:#bbb;animation:none}
+.exp{margin:0 18px 14px;padding:12px 14px;border-radius:12px;background:var(--card);border-left:5px solid #d11a5b}
+.alt2{background:var(--chip);color:var(--ink)}
+.use{border:0;background:var(--pink);color:#fff;border-radius:10px;padding:6px 12px;min-height:36px;font-weight:900;cursor:pointer;font-size:14px}
+</style>
+
+<!-- SUMATE -->
+<style>
+.ok{margin:0 18px 20px;background:var(--card);border:2px solid var(--pink);border-radius:16px;padding:14px;display:none}
+.ok pre{white-space:pre-wrap;font:14px/1.45 Lato;background:var(--chip);padding:10px;border-radius:10px;margin:8px 0}
+</style>
+<section class="view" id="v-sumate">
+  <div class="band"><h1>¿Querés ser parte de FanWest?</h1><p>Sumá tu comercio y llegá a toda la comunidad del colegio.</p></div>
+  <div class="sec"></div>
+  <form class="form" id="fSum">
+    <label>Nombre del comercio<input id="sNom" required></label>
+    <label>Rubro<select id="sRub"></select></label>
+    <label>Dirección<input id="sDir"></label>
+    <label>Beneficio que ofrecés<textarea id="sBen" rows="3" placeholder="Ej.: 15% de descuento de lunes a viernes, en efectivo"></textarea></label>
+    <label>Instagram o teléfono<input id="sCon"></label>
+    <button class="btn" type="submit">Preparar solicitud</button>
+  </form>
+  <div class="ok" id="ok"><b>Listo. Mandalo a comunicacion@colegiowestminster.com.ar</b><pre id="okTxt"></pre><div class="btns"><button class="btn" id="copy" type="button">Copiar texto</button><a class="btn alt" id="mail" href="#">Abrir correo</a></div></div>
+  <p class="note">Contacto: comunicacion@colegiowestminster.com.ar</p>
+</section>
+
+<!-- TABS -->
+<style>
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:9}
+nav a{display:grid;justify-items:center;gap:2px;padding:9px 0 10px;font-size:12px;font-weight:700;color:var(--mute);text-decoration:none;min-height:60px}
+nav a svg{width:24px;height:24px}
+nav a.on{color:var(--pink)}
+</style>
+<nav id="nav">
+  <a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Inicio</a>
+  <a href="#comercios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16l-1-5H5zM5 9v11h14V9M9 20v-6h6v6"/></svg>Comercios</a>
+  <a href="#credencial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c1-2 5-2 6 0M14 10h4M14 14h3"/></svg>Credencial</a>
+  <a href="#sumate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Sumá tu comercio</a>
+</nav>
+</div>
+
+<script>
+{
+const LOGO="logo.webp";
+for(const i of['lg1','lg2','lg3'])document.getElementById(i).src=LOGO;
+
+const CATS={
+ gastro:{n:'Gastronomía',i:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/>'},
+ mascotas:{n:'Mascotas',i:'<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M8 18c0-3 2-5 4-5s4 2 4 5c0 2-8 2-8 0z"/>'},
+ salud:{n:'Salud, belleza y deporte',i:'<path d="M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>'},
+ compras:{n:'Ropa, juguetes y regalos',i:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>'},
+ autos:{n:'Autos',i:'<path d="M4 16V12l2-5h12l2 5v4zM4 16v2M20 16v2"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/>'},
+ eventos:{n:'Eventos y servicios',i:'<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v5M16 3v5"/>'}
+};
+// Datos tomados de la página "Nuestros comercios" del sitio de FanWest
+const B=[
+ {n:"McDonald's Banfield",c:'gastro',a:'Av. Hipólito Yrigoyen 7545, Banfield',p:'20%',b:'20% de descuento. Promos extra en la app con Mercado Pago o tarjeta.',pay:'Todos los medios'},
+ {n:'Nuevo Modelo',c:'gastro',a:'Maipú 155 y 385, Banfield · Juan Piñeiro 87, Lanús',p:'10%',b:'10% lunes a viernes en panadería y confitería. 15% los sábados en cafetería.',pay:'Solo efectivo'},
+ {n:'Cook Market',c:'gastro',a:'Laprida 856, Lomas de Zamora',p:'20%',b:'10% en compras desde $20.000. 20% de lunes a viernes con Cuenta DNI. Regalos con picadas y pedidos grandes de cumpleaños.',pay:'Efectivo, transferencia o Cuenta DNI'},
+ {n:'Pastas La Familia',c:'gastro',a:'Av. 9 de Julio 2827, Lanús Este',p:'20%',b:'20% de martes a domingo.',pay:'Efectivo o débito'},
+ {n:'Fiambrería Don Cacho',c:'gastro',a:'Leandro N. Alem 258, Lomas de Zamora',p:'10%',b:'10% en picadas, de lunes a jueves.',pay:'Efectivo'},
+ {n:'Pizzería La Esquina',c:'gastro',a:'Av. Alsina 1101, Banfield',p:'20%',b:'20% para el personal del colegio. 10% para la comunidad. Solo en el salón.',pay:'Efectivo',who:'Personal 20% · comunidad 10%'},
+ {n:'Restó Puesto 54',c:'gastro',a:'Chacabuco 178, Banfield',p:'15%',b:'10% de martes a sábado con cualquier medio. 15% de lunes a miércoles en efectivo. No válido con tarjeta de crédito.',pay:'Sin tarjeta de crédito'},
+ {n:'Bodegón La Popular',c:'gastro',a:'Av. Alsina 1199, Banfield',p:'$15 mil',b:'Menú de mediodía a $15.000 para docentes y alumnos. 15% en efectivo para padres.',pay:'Efectivo (padres)',who:'Docentes, alumnos y padres'},
+ {n:'Lebron Tienda de Mascotas',c:'mascotas',a:'Alsina 692, Banfield',p:'10%',b:'10% todos los días.',pay:'Todos los medios'},
+ {n:'1836 Mascotas',c:'mascotas',a:'Av. Santa Fe 1836, Banfield',p:'15%',b:'15% de lunes a sábado.',pay:'Efectivo'},
+ {n:'Belleza AM Estética',c:'salud',a:'Cochabamba 420, 1.º C, Banfield',p:'10%',b:'10% en todos los tratamientos.',pay:'Efectivo'},
+ {n:'Gimnasio Good Life',c:'salud',a:'Madariaga 2026, Lanús Este',p:'10%',b:'10% en la cuota mensual.',pay:'Efectivo o transferencia'},
+ {n:'Ekos Pilates',c:'salud',a:'Viamonte 1525, Banfield',p:'20%',b:'20% en packs de clases.',pay:'Consultar'},
+ {n:'Duomo Pádel',c:'salud',a:'Laureano Oliver 1685, Lomas de Zamora',p:'20%',b:'20% en canchas de lunes a viernes de 8 a 17. 10% en Training Lab, Sinergia y Chaló (días hábiles hasta las 19) y en la escuelita infantil (mar y jue 17 h).',pay:'Consultar'},
+ {n:'Física & Química',c:'compras',a:'Laprida 210, Lomas de Zamora',p:'20%',b:'20% en indumentaria.',pay:'Efectivo o transferencia'},
+ {n:'Juguetería My Toys',c:'compras',a:'4 locales en Lomas de Zamora',p:'15%',b:'15% en efectivo. No acumulable con otras promos.',pay:'Efectivo',end:'2026-12-31'},
+ {n:'Ingenium Juguetería',c:'compras',a:'Meeks 50, Lomas · Maipú 256, Banfield',p:'15%',b:'15% todos los días.',pay:'Efectivo o transferencia'},
+ {n:'Suricata Kids',c:'compras',a:'Viamonte 1525, Banfield',p:'20%',b:'20% de martes a sábado.',pay:'Efectivo o transferencia'},
+ {n:'Librería Eiffel',c:'compras',a:'Av. Santa Fe 288, Lomas de Zamora',p:'14%',b:'Entre 12% y 14% de descuento. No acepta Cuenta DNI.',pay:'Efectivo, débito o transferencia'},
+ {n:'Your Iphone',c:'compras',a:'Cochabamba 470, Banfield',p:'15%',b:'15% en todo el local. Llamá antes de pasar a retirar.',pay:'Consultar'},
+ {n:'Cotillón Maipú',c:'compras',a:'Maipú 231, Banfield',p:'',b:'Beneficio a confirmar.',pay:'Consultar'},
+ {n:'Vivero Hana',c:'compras',a:'Av. Adolfo Alsina 978, Banfield',p:'15%',b:'15% en plantas y jardinería.',pay:'Efectivo'},
+ {n:'Lavadero Alsina',c:'autos',a:'Av. Alsina 1253, Banfield',p:'20%',b:'20% en lavado de autos.',pay:'Efectivo o transferencia'},
+ {n:'Detailing Alsina',c:'autos',a:'Av. Alsina 1253, Banfield',p:'20%',b:'20% en detailing.',pay:'Efectivo o transferencia'},
+ {n:'Salón Espacio 2911',c:'eventos',a:'Dinamarca 2911, Temperley',p:'10%',b:'10% de lunes a viernes en el salón de eventos.',pay:'Consultar'},
+ {n:'Normanda Espacios',c:'eventos',a:'Fonrouge 176, Lomas de Zamora',p:'15%',b:'15% en la reserva del espacio.',pay:'Consultar'},
+ {n:'ICP Audiovisuales',c:'eventos',a:'',p:'15%',b:'Alquiler e instalación de Smart TV, pantallas táctiles y LED para ferias y eventos. 15% para el personal, 10% para la comunidad.',pay:'Efectivo o transferencia',who:'Personal 15% · comunidad 10%'}
+];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let favs=new Set(store.get('fw-favs',[])),cat=store.get('fw-cat','todos');
+const today=new Date();today.setHours(0,0,0,0);
+const days=d=>{const [y,m,dd]=d.split('-').map(Number);return Math.round((new Date(y,m-1,dd)-today)/864e5)};
+
+// Inicio
+const zonas=new Set(B.flatMap(x=>(x.a.match(/Banfield|Lomas|Lanús|Temperley/g)||[])));
+$('stats').innerHTML=[[B.length,'comercios'],[Object.keys(CATS).length,'rubros'],['20%','descuento máximo']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+const soon=B.filter(x=>x.end&&days(x.end)>=0&&days(x.end)<=30);
+$('vence').innerHTML=soon.length?soon.map(x=>`<b>${esc(x.n)}</b>: la promo vence ${days(x.end)===0?'hoy':'en '+days(x.end)+' días'} (${x.end.split('-').reverse().join('/')}).`).join('<br>'):'Todos los beneficios están vigentes.';
+$('cats').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="cat" data-c="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${v.i}</svg><div><b>${v.n}</b><span>${B.filter(x=>x.c===k).length} comercios</span></div></button>`).join('');
+$('cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;store.set('fw-cat',cat);location.hash='comercios';draw()};
+
+// Comercios
+const chipList=[['todos','Todos'],['favs','Favoritos'],...Object.entries(CATS).map(([k,v])=>[k,v.n])];
+function chips(){$('chips').innerHTML=chipList.map(([k,n])=>`<button data-c="${k}" aria-pressed="${k===cat}">${n}</button>`).join('')}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;store.set('fw-cat',cat);draw()};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const star='<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.5 6.5 20.4l1-6.3L3 9.7l6.2-.9z"/></svg>';
+const starO='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.5 6.5 20.4l1-6.3L3 9.7l6.2-.9z"/></svg>';
+function draw(){
+  chips();
+  const q=norm($('q').value.trim());
+  const r=B.filter(x=>(cat==='todos'||(cat==='favs'?favs.has(x.n):x.c===cat))&&(!q||norm(x.n+' '+x.a+' '+CATS[x.c].n+' '+x.b).includes(q)));
+  $('list').innerHTML=r.length?r.map(x=>{
+    const f=favs.has(x.n),d=x.end?days(x.end):null;
+    const pct=x.p?(x.p.includes('%')?`<div class="pct">${esc(x.p)}<small>OFF</small></div>`:`<div class="pct">${esc(x.p)}<small>menú</small></div>`):'<div class="pct q">A confirmar</div>';
+    return `<article class="biz">${pct}<div><h3>${esc(x.n)}<button class="fav" data-n="${esc(x.n)}" aria-pressed="${f}" aria-label="${f?'Quitar de':'Agregar a'} favoritos">${f?star:starO}</button></h3>
+    <div class="meta">${CATS[x.c].n}${x.a?' · '+esc(x.a):''}</div>
+    <p class="ben">${esc(x.b)}</p>
+    <div class="tags"><span class="tag">${esc(x.pay)}</span>${x.who?`<span class="tag who">${esc(x.who)}</span>`:''}${d!==null&&d>=0?`<span class="tag end">Vence ${x.end.split('-').reverse().join('/')}</span>`:''}</div>
+    <div class="links"><button class="use" data-n="${esc(x.n)}">Usar beneficio</button>${x.n.startsWith('McDonald')?'<a href="https://fanwest-westminster.github.io/credencial-westminster/beneficios.html#McDonalds-Banfield" target="_blank" rel="noopener">Ver cupones</a>':''}${x.a&&!/locales/.test(x.a)?`<a href="https://www.google.com/maps/search/${encodeURIComponent(x.n+' '+x.a.split('·')[0])}" target="_blank" rel="noopener">Cómo llegar</a>`:''}<a href="https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(x.n)}" target="_blank" rel="noopener">Instagram</a></div></div></article>`}).join(''):`<p class="empty">${cat==='favs'?'Todavía no marcaste favoritos. Tocá la estrella de un comercio.':'No hay comercios con esa búsqueda.'}</p>`;
+}
+$('q').oninput=draw;
+$('list').onclick=e=>{const b=e.target.closest('.fav');if(!b)return;const n=b.dataset.n;favs.has(n)?favs.delete(n):favs.add(n);store.set('fw-favs',[...favs]);draw()};
+
+// Credencial: Google Sign-In real, solo cuentas del dominio, válida 5 minutos
+const DOM=CONFIG.DOMINIO,VALIDEZ=CONFIG.VALIDEZ_SEGUNDOS;
+let until=0;
+$('selCom').innerHTML=B.map(x=>`<option>${esc(x.n)}</option>`).join('');
+function step(s){$('st-login').hidden=s!=='login';$('st-cred').hidden=s!=='cred'}
+function jwt(t){const b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(atob(b).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')))}
+function onGoogle(r){
+  const p=jwt(r.credential),dom=(p.email||'').split('@')[1];
+  if(dom!==DOM||p.hd!==DOM){$('err').textContent='Esa cuenta no pertenece al dominio del colegio. Iniciá sesión con tu cuenta institucional.';return}
+  $('err').textContent='';
+  const v=new Date(),com=$('selCom').value;until=Date.now()+VALIDEZ*1000;
+  $('cName').textContent=p.name||p.email;$('cMail').textContent=p.email;$('cCom').textContent=com;
+  $('cVer').textContent=v.toLocaleDateString('es-AR')+' '+v.toLocaleTimeString('es-AR',{hour12:false});
+  if(p.picture)$('lg3').src=p.picture;
+  step('cred');tick();
+  // Registro en la planilla (mismo Apps Script que la credencial actual)
+  if(CONFIG.REGISTRO_URL)fetch(CONFIG.REGISTRO_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({nombre:p.name,email:p.email,comercio:com,beneficio:'',origen:'app',token:r.credential})}).catch(()=>{});
+}
+function initGoogle(){
+  if(!window.google?.accounts?.id){setTimeout(initGoogle,300);return}
+  google.accounts.id.initialize({client_id:CONFIG.GOOGLE_CLIENT_ID,callback:onGoogle,hd:DOM});
+  google.accounts.id.renderButton($('g_id_signin'),{theme:'outline',size:'large',text:'signin_with',shape:'pill',width:280});
+}
+initGoogle();
+$('again').onclick=()=>{until=0;$('lg3').src=LOGO;step('login')};
+function tick(){
+  const n=new Date();$('clock').textContent=n.toLocaleTimeString('es-AR',{hour12:false});
+  if(!until)return;const left=Math.max(0,Math.round((until-Date.now())/1000));
+  $('cLeft').textContent=left?`Válida por ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} más`:'Credencial vencida';
+  $('prog').style.width=left/VALIDEZ*100+'%';
+  $('cred').classList.toggle('off',!left);$('exp').hidden=!!left}
+setInterval(tick,1000);step('login');
+// "Usar beneficio" en cada comercio lleva a la credencial con ese comercio elegido
+$('list').addEventListener('click',e=>{const b=e.target.closest('.use');if(!b)return;$('selCom').value=b.dataset.n;until=0;$('lg3').src=LOGO;step('login');location.hash='credencial'});
+
+// Sumate
+$('sRub').innerHTML=Object.values(CATS).map(v=>`<option>${v.n}</option>`).join('')+'<option>Otro</option>';
+$('fSum').onsubmit=e=>{e.preventDefault();
+  const t=`Hola, quiero sumar mi comercio a FanWest.\n\nComercio: ${$('sNom').value}\nRubro: ${$('sRub').value}\nDirección: ${$('sDir').value}\nBeneficio: ${$('sBen').value}\nContacto: ${$('sCon').value}`;
+  $('okTxt').textContent=t;$('ok').style.display='block';
+  $('mail').href='mailto:comunicacion@colegiowestminster.com.ar?subject='+encodeURIComponent('Quiero sumarme a FanWest')+'&body='+encodeURIComponent(t);
+  $('ok').scrollIntoView({behavior:'smooth'})};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('okTxt').textContent);$('copy').textContent='¡Copiado!'}catch(e){$('copy').textContent='Seleccioná y copiá el texto'}};
+
+// Navegación
+const V=['inicio','comercios','credencial','sumate'];
+function route(){const h=location.hash.slice(1);const v=V.includes(h)?h:'inicio';
+  for(const x of V)$('v-'+x).classList.toggle('on',x===v);
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  if(v==='comercios')draw();scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>
